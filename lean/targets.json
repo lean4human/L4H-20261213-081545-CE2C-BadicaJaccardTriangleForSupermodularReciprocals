@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2d5faf1fb830996befd2c2fe966d47906aa58e173e35af9d28f1f0161ae17b77",
-      "source": {
-        "revision": "24b76a00dff72dd971c4076f0e4ffd1140bb8470",
-        "path": "README.md",
-        "sha256": "310cd6e698cfd5372d60429208d439c8554dfbf0e40cb864ef7384f9e92b8a3a",
-        "authors": [
-          "Costin Bădică",
-          "Amelia Bădică"
-        ],
-        "locator": "Page 12, Section 8, fourth item, The sufficiency of necessary conditions.",
-        "prior_credit": "Costin Bădică and Amelia Bădică established necessity in Theorem 4. The cited Trureturing proof establishes sufficiency under strict positivity and monotonicity."
-      },
       "reading": {
         "en": {
           "statement": "Define the generalized Jaccard distance by\n$$\nd_{f,J}(A,B)=1-\\frac{f(A\\wedge B)}{f(A\\vee B)}.\n$$\nDo the stated hypotheses on $f$ guarantee the triangle inequality\n$$\nd_{f,J}(A,C)\\le d_{f,J}(A,B)+d_{f,J}(B,C)\n$$\nfor all $A,B,C\\in L$ on every lattice $L$?",
@@ -36,7 +23,44 @@
           "title": "赋值及其倒数均为超模时的 Jaccard 三角不等式",
           "value": "肯定答案与原论文定理 4 合起来，给出任意格上严格正赋值满足 Jaccard 三角不等式的充要条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Strict positivity excludes zero joins in every quotient. Repeated endpoints are allowed, and the distance on the diagonal is zero by the lattice laws and strict positivity.",
+        "correspondence": {
+          "conclusion": "For every triple, the first-to-third distance is at most the sum of the other two distances through the middle point.",
+          "correspondence": "The Lean carrier and lattice instance give the original order, meet and join, while the real valuation, its pointwise inverse and the three distances occur with the same arguments and inequality directions.",
+          "definitions": "Definitions 1 and 3 supply the arbitrary lattice, real valuation, positivity and supermodularity. Equation 17 defines the distance as one minus the value on the meet divided by the value on the join.",
+          "hypotheses": "Use Theorem 4’s strictly positive setting and reverse its entire necessary conclusion. Assume weak monotonicity and supermodularity of both the valuation and its pointwise reciprocal.",
+          "reviewer": "site-review-5vDZfxKl8CNZehEvkNvc2VpVh1mqkIHXn5UTCYtWZyw",
+          "scope": "The target covers the full triangle inequality in the fourth source question. Its follow-up about weakening log-submodularity is answered by sufficiency of the complete Theorem 4 conditions for this same triangle property.",
+          "source_statement": "Page 12, Section Eight, fourth item, of arXiv preprint 2608.18194 version one asks for the converse of the necessary conditions for the standard generalized Jaccard triangle inequality."
+        },
+        "dependencies": "The frozen target imports Mathlib for lattice structures, real arithmetic and monotonicity. The original statement is anchored to the preprint independently of the fixed Trureturing solution citation.",
+        "domains": "A universe-polymorphic lattice and a real-valued function are the only quantified structures. The pairs and triples range over that lattice, including repeated or comparable elements.",
+        "evidence": {
+          "audit_sha256": "3e0a0dab552f52f1d855b441ccfed24fc9b089d10a3f9451c05ae5734a927f3c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c7d23620266dc42fb7acdd73bf6b69e47f7fe0711749f9c40f57c94ca825a96f"
+        },
+        "nonvacuity": "On a two-element chain, choose values one and two in increasing order. Both sum conditions are equalities for comparable pairs, and the two distinct points have a positive distance.",
+        "preparer": "site-publication-24b76a00dff72dd971c4076f0e4ffd1140bb8470",
+        "reviewer": "site-review-5vDZfxKl8CNZehEvkNvc2VpVh1mqkIHXn5UTCYtWZyw",
+        "source_sha256": "310cd6e698cfd5372d60429208d439c8554dfbf0e40cb864ef7384f9e92b8a3a",
+        "target_digest": "2d5faf1fb830996befd2c2fe966d47906aa58e173e35af9d28f1f0161ae17b77"
+      },
+      "source": {
+        "authors": [
+          "Costin Bădică",
+          "Amelia Bădică"
+        ],
+        "locator": "Page 12, Section 8, fourth item, The sufficiency of necessary conditions.",
+        "path": "README.md",
+        "prior_credit": "Costin Bădică and Amelia Bădică established necessity in Theorem 4. The cited Trureturing proof establishes sufficiency under strict positivity and monotonicity.",
+        "revision": "24b76a00dff72dd971c4076f0e4ffd1140bb8470",
+        "sha256": "310cd6e698cfd5372d60429208d439c8554dfbf0e40cb864ef7384f9e92b8a3a"
+      },
+      "state": "ready",
+      "target_digest": "2d5faf1fb830996befd2c2fe966d47906aa58e173e35af9d28f1f0161ae17b77"
     }
   }
 }
