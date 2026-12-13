@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $L$ be a lattice, with meet $\\wedge$ and join $\\vee$. Let $f\\colon L\\to\\mathbb{R}$ satisfy",
+      "id": "lattice_and_valuation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (L : Type u) [Lattice L] (f : L → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the generalized Jaccard distance by\n$$\nd_{f,J}(A,B)=1-\\frac{f(A\\wedge B)}{f(A\\vee B)}.\n$$",
+      "id": "distance_definition",
+      "lean_fragment": "noncomputable def BadicaReciprocalJaccard.distance {L : Type u} [Lattice L]\n    (f : L → ℝ) (A B : L) : ℝ :=\n  1 - f (A ⊓ B) / f (A ⊔ B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f\\colon L\\to\\mathbb{R}$ satisfy $f(X)>0$ for every $X\\in L$",
+      "id": "strict_positivity",
+      "lean_fragment": "  ∀ (L : Type u) [Lattice L] (f : L → ℝ),\n    (∀ X : L, 0 < f X) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f(X)\\le f(Y)$ whenever $X\\le Y$. Assume that both $f$ and its pointwise reciprocal",
+      "id": "monotonicity",
+      "lean_fragment": "    (∀ X : L, 0 < f X) →\n    Monotone f →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that both $f$ and its pointwise reciprocal $g(X)=1/f(X)$ are supermodular. That is, for each $h\\in\\{f,g\\}$ and all $X,Y\\in L$,\n$$\nh(X)+h(Y)\\le h(X\\vee Y)+h(X\\wedge Y).\n$$",
+      "id": "valuation_supermodularity",
+      "lean_fragment": "def BadicaReciprocalJaccard.supermodular {L : Type u} [Lattice L] (f : L → ℝ) : Prop :=\n  ∀ X Y : L, f X + f Y ≤ f (X ⊔ Y) + f (X ⊓ Y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that both $f$ and its pointwise reciprocal $g(X)=1/f(X)$ are supermodular. That is, for each $h\\in\\{f,g\\}$ and all $X,Y\\in L$,\n$$\nh(X)+h(Y)\\le h(X\\vee Y)+h(X\\wedge Y).\n$$",
+      "id": "reciprocal_supermodularity",
+      "lean_fragment": "    BadicaReciprocalJaccard.supermodular f →\n    BadicaReciprocalJaccard.supermodular (fun X => (f X)⁻¹) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do the stated hypotheses on $f$ guarantee the triangle inequality\n$$\nd_{f,J}(A,C)\\le d_{f,J}(A,B)+d_{f,J}(B,C)\n$$\nfor all $A,B,C\\in L$ on every lattice $L$?",
+      "id": "triangle_inequality",
+      "lean_fragment": "    ∀ A B C : L, BadicaReciprocalJaccard.distance f A C ≤\n      BadicaReciprocalJaccard.distance f A B + BadicaReciprocalJaccard.distance f B C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-24b76a00dff72dd971c4076f0e4ffd1140bb8470",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the sufficiency direction for every strictly positive monotone real valuation whose value function and pointwise reciprocal are both supermodular. Together with Theorem 4, an affirmative result characterizes the triangle inequality for strictly positive real valuations.",
+      "credit": "Costin Bădică and Amelia Bădică posed the question and proved the necessity direction in Theorem 4 of their preprint. Trureturing supplies the cited Lean proof of sufficiency.",
+      "motivation": "The original paper derives monotonicity and two supermodularity conditions from the Jaccard triangle inequality for strictly positive valuations. Its fourth open question asks whether those conditions also suffice on arbitrary lattices.",
+      "statement": "Define the generalized Jaccard distance by\n$$\nd_{f,J}(A,B)=1-\\frac{f(A\\wedge B)}{f(A\\vee B)}.\n$$\nDo the stated hypotheses on $f$ guarantee the triangle inequality\n$$\nd_{f,J}(A,C)\\le d_{f,J}(A,B)+d_{f,J}(B,C)\n$$\nfor all $A,B,C\\in L$ on every lattice $L$?",
+      "title": "The Jaccard triangle inequality for supermodular valuations with supermodular reciprocals"
+    },
+    "zh": {
+      "contribution": "冻结命题陈述充分性方向，涵盖任意格上严格为正且单调的实值赋值，并要求赋值与逐点倒数均超模。肯定答案与原论文定理四合起来，刻画了严格正实值赋值所诱导的距离满足三角不等式的条件。",
+      "credit": "Costin Bădică 和 Amelia Bădică 提出第四问，并在原论文定理四中证明必要性。所引充分性方向的 Lean 证明来自 Trureturing。",
+      "motivation": "原论文证明，严格为正的赋值若使广义 Jaccard 距离满足三角不等式，则该赋值必须单调，且赋值及其逐点倒数均须超模。作者在第四问中追问这些条件在任意格上是否也充分。",
+      "statement": "定义广义 Jaccard 距离\n$$\nd_{f,J}(A,B)=1-\\frac{f(A\\wedge B)}{f(A\\vee B)}.\n$$\n在给定的赋值条件下，任意格 $L$ 中的所有 $A,B,C\\in L$ 是否都满足下列三角不等式？\n$$\nd_{f,J}(A,C)\\le d_{f,J}(A,B)+d_{f,J}(B,C).\n$$",
+      "title": "赋值及其倒数均为超模时的 Jaccard 三角不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-081545-CE2C-BadicaJaccardTriangleForSupermodularReciprocals",
+  "review_scope": {
+    "boundary_cases": "Strict positivity excludes zero joins in every quotient. Repeated endpoints are allowed, and the distance on the diagonal is zero by the lattice laws and strict positivity.",
+    "correspondence": {
+      "conclusion": "For every triple, the first-to-third distance is at most the sum of the other two distances through the middle point.",
+      "correspondence": "The Lean carrier and lattice instance give the original order, meet and join, while the real valuation, its pointwise inverse and the three distances occur with the same arguments and inequality directions.",
+      "definitions": "Definitions 1 and 3 supply the arbitrary lattice, real valuation, positivity and supermodularity. Equation 17 defines the distance as one minus the value on the meet divided by the value on the join.",
+      "hypotheses": "Use Theorem 4’s strictly positive setting and reverse its entire necessary conclusion. Assume weak monotonicity and supermodularity of both the valuation and its pointwise reciprocal.",
+      "reviewer": "site-review-5vDZfxKl8CNZehEvkNvc2VpVh1mqkIHXn5UTCYtWZyw",
+      "scope": "The target covers the full triangle inequality in the fourth source question. Its follow-up about weakening log-submodularity is answered by sufficiency of the complete Theorem 4 conditions for this same triangle property.",
+      "source_statement": "Page 12, Section Eight, fourth item, of arXiv preprint 2608.18194 version one asks for the converse of the necessary conditions for the standard generalized Jaccard triangle inequality."
+    },
+    "dependencies": "The frozen target imports Mathlib for lattice structures, real arithmetic and monotonicity. The original statement is anchored to the preprint independently of the fixed Trureturing solution citation.",
+    "domains": "A universe-polymorphic lattice and a real-valued function are the only quantified structures. The pairs and triples range over that lattice, including repeated or comparable elements.",
+    "nonvacuity": "On a two-element chain, choose values one and two in increasing order. Both sum conditions are equalities for comparable pairs, and the two distinct points have a positive distance.",
+    "preparer": "site-publication-24b76a00dff72dd971c4076f0e4ffd1140bb8470",
+    "reviewer": "site-review-5vDZfxKl8CNZehEvkNvc2VpVh1mqkIHXn5UTCYtWZyw",
+    "source_sha256": "310cd6e698cfd5372d60429208d439c8554dfbf0e40cb864ef7384f9e92b8a3a",
+    "target_digest": "2d5faf1fb830996befd2c2fe966d47906aa58e173e35af9d28f1f0161ae17b77"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Costin Bădică",
+      "Amelia Bădică"
+    ],
+    "locator": "Page 12, Section 8, fourth item, The sufficiency of necessary conditions.",
+    "path": "README.md",
+    "prior_credit": "Costin Bădică and Amelia Bădică established necessity in Theorem 4. The cited Trureturing proof establishes sufficiency under strict positivity and monotonicity.",
+    "revision": "24b76a00dff72dd971c4076f0e4ffd1140bb8470",
+    "sha256": "310cd6e698cfd5372d60429208d439c8554dfbf0e40cb864ef7384f9e92b8a3a"
+  },
+  "source_digest": "310cd6e698cfd5372d60429208d439c8554dfbf0e40cb864ef7384f9e92b8a3a",
+  "sources": {
+    "README.md": {
+      "sha256": "310cd6e698cfd5372d60429208d439c8554dfbf0e40cb864ef7384f9e92b8a3a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\ndef BadicaReciprocalJaccard.supermodular {L : Type u} [Lattice L] (f : L → ℝ) : Prop :=\n  ∀ X Y : L, f X + f Y ≤ f (X ⊔ Y) + f (X ⊓ Y)\n\nnoncomputable def BadicaReciprocalJaccard.distance {L : Type u} [Lattice L]\n    (f : L → ℝ) (A B : L) : ℝ :=\n  1 - f (A ⊓ B) / f (A ⊔ B)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (L : Type u) [Lattice L] (f : L → ℝ),\n    (∀ X : L, 0 < f X) →\n    Monotone f →\n    BadicaReciprocalJaccard.supermodular f →\n    BadicaReciprocalJaccard.supermodular (fun X => (f X)⁻¹) →\n    ∀ A B C : L, BadicaReciprocalJaccard.distance f A C ≤\n      BadicaReciprocalJaccard.distance f A B + BadicaReciprocalJaccard.distance f B C\n",
+    "state": "preparing",
+    "target_digest": "2d5faf1fb830996befd2c2fe966d47906aa58e173e35af9d28f1f0161ae17b77"
+  },
+  "target_id": "proposition"
+}

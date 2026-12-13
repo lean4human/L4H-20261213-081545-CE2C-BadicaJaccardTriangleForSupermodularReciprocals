@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The binders admit singleton lattices and lattices without top or bottom. All quantified elements belong to the same carrier.",
+      "clause": "lattice_and_valuation",
+      "conclusion": "Both displayed uses of the distance and the valuation hypotheses are on the one lattice chosen by the outer binders.",
+      "definitions": "Definition 1 supplies greatest lower bounds and least upper bounds. Lean uses infimum and supremum from the same lattice instance.",
+      "dependencies": "The imported Mathlib lattice instance supplies the order, infimum and supremum, and the codomain is Mathlib real numbers.",
+      "hypotheses": "The lattice instance supplies its order and binary meet and join. All assumptions on the valuation are stated separately.",
+      "nonvacuity": "A two-element chain with values one and two gives a positive monotone valuation with both supermodularity properties.",
+      "quantifiers": "The outer binders range over an arbitrary carrier and lattice instance and over every real-valued function on it.",
+      "scope_and_credit": "The carrier and codomain follow Definitions 1 and 3 of the Bădică and Bădică preprint and the arbitrary lattice scope of Theorem 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoints make meet and join coincide, so the quotient is one and the distance is zero under strict positivity.",
+      "clause": "distance_definition",
+      "conclusion": "This exact distance is substituted on all three sides of the triangle comparison, using the same valuation each time.",
+      "definitions": "In equation 17 and in Lean, one is reduced by the value on the meet divided by the value on the join.",
+      "dependencies": "The quotient uses field division on the reals and the meet and join supplied by the single lattice instance.",
+      "hypotheses": "Pointwise strict positivity applies to the join of any endpoint pair, so every denominator in the target is strictly positive.",
+      "nonvacuity": "On the two-element chain with values one and two, the distance between distinct endpoints evaluates to one half.",
+      "quantifiers": "The distance definition takes any two endpoints of the given lattice and evaluates the same real-valued valuation on their meet and join.",
+      "scope_and_credit": "Proposition 2 identifies equation 17 as the standard generalized Jaccard distance used in the authors’ fourth question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any zero or negative value fails the strict-positivity antecedent. A positive constant satisfies it even for repeated endpoints.",
+      "clause": "strict_positivity",
+      "conclusion": "The join values in the distance and all inputs to pointwise reciprocal division are therefore nonzero in the claimed scope.",
+      "definitions": "The source condition that each value is strictly above zero is represented by the real order comparison of zero with that value.",
+      "dependencies": "This clause uses the strict order on the reals and pointwise application of the valuation to the quantified lattice elements.",
+      "hypotheses": "Strict positivity is an antecedent of the sufficiency statement and applies to the same function as the other three antecedents.",
+      "nonvacuity": "The constant function with value one satisfies positivity and the three remaining hypotheses on any lattice.",
+      "quantifiers": "The inner universal binder requires a strict inequality at every point of the chosen lattice, including every meet and join.",
+      "scope_and_credit": "Definition 3 and Theorem 4 of the originating preprint explicitly put strict positivity in the setting of the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Comparable elements can have equal valuations. Such equalities are permitted, and a metric separation assertion is outside the target.",
+      "clause": "monotonicity",
+      "conclusion": "The candidate asks for the triangle inequality under monotonicity, strict positivity and the two supermodularity hypotheses jointly.",
+      "definitions": "The displayed implication is exactly Mathlib Monotone applied to the valuation, with weak order in both the lattice and the reals.",
+      "dependencies": "Monotone uses the order carried by the lattice instance on the domain and the usual order of the real codomain.",
+      "hypotheses": "The sufficiency question reverses the complete necessary conditions of Theorem 4 and therefore keeps its monotonicity requirement.",
+      "nonvacuity": "A two-element chain valued at one below two gives a nonconstant monotone function satisfying the other antecedents as well.",
+      "quantifiers": "Monotone quantifies over every pair of elements of the fixed lattice and transfers each weak order comparison to their real values.",
+      "scope_and_credit": "Definition 3 and the final part of Theorem 4 attribute monotonicity to the original authors as one of the necessary conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For comparable elements the join and meet recover the two elements, so the weak comparison admits equality.",
+      "clause": "valuation_supermodularity",
+      "conclusion": "This condition enters the sufficiency implication as an antecedent for the triangle inequality over all triples.",
+      "definitions": "The sum of the two values is at most the sum of the valuation of their join and the valuation of their meet, as in equation 7.",
+      "dependencies": "The definition is written directly with real addition and weak order and the lattice join and meet from Mathlib.",
+      "hypotheses": "The same definition is first assumed for the valuation itself, with the pointwise reciprocal required by the next antecedent.",
+      "nonvacuity": "On a two-element chain every pair is comparable, so the supermodularity comparison is equality at every pair.",
+      "quantifiers": "The inequality defining supermodularity is tested on every ordered pair of elements of the given lattice, including equal elements.",
+      "scope_and_credit": "The original paper defines supermodularity in Definition 3 and makes it one of the two supermodularity assumptions in the fourth question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Comparable pairs admit equality also for the reciprocal. A vanishing denominator is excluded by the separate strict positivity hypothesis.",
+      "clause": "reciprocal_supermodularity",
+      "conclusion": "The two supermodularity hypotheses, with positivity and monotonicity, imply the all-triples triangle comparison in the frozen proposition.",
+      "definitions": "The Lean function maps each element to the multiplicative inverse of its valuation. Over the reals this is one divided by that value.",
+      "dependencies": "The reciprocal is the real inverse and the predicate underneath it uses lattice operations and the ordinary real order.",
+      "hypotheses": "Both the valuation and its pointwise reciprocal have the same supermodularity predicate. Strict positivity supplies defined mathematical reciprocals.",
+      "nonvacuity": "The reciprocal of a positive constant is constant, so its supermodularity holds with equality at every pair.",
+      "quantifiers": "The supermodularity predicate for the pointwise reciprocal ranges over all pairs of lattice elements, with the reciprocal evaluated at each point.",
+      "scope_and_credit": "Theorem 4 proves the reciprocal necessity in the original paper. Section Eight asks its sufficiency together with the other conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident endpoints are allowed. Setting the middle point equal to an endpoint leaves equality because the diagonal distance is zero.",
+      "clause": "triangle_inequality",
+      "conclusion": "The first-to-third distance is at most the sum of the first-to-second and second-to-third distances, as requested in the fourth item.",
+      "definitions": "The left side is the distance between the first and third points. The two terms on the right use the second point as the intermediary.",
+      "dependencies": "The statement expands to the same real quotient on each side, with no auxiliary choice of bounds or relative complements.",
+      "hypotheses": "The triangle comparison is required for any lattice and any valuation satisfying strict positivity, monotonicity and both supermodularity clauses.",
+      "nonvacuity": "On the two-element chain with values one and two, the distance has a positive off-diagonal value, so the comparison covers distinct endpoints.",
+      "quantifiers": "After the four antecedents, the target quantifies independently over each of the three lattice elements, allowing repetitions.",
+      "scope_and_credit": "The authors pose the triangle inequality in Section Eight, fourth item. The fixed Trureturing theorem supplies its affirmative sufficiency proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c7d23620266dc42fb7acdd73bf6b69e47f7fe0711749f9c40f57c94ca825a96f",
+  "repository": "lean4human/L4H-20261213-081545-CE2C-BadicaJaccardTriangleForSupermodularReciprocals",
+  "reviewer_operation": "site-review-5vDZfxKl8CNZehEvkNvc2VpVh1mqkIHXn5UTCYtWZyw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete fourth item is read against Definitions 1 and 3, equation 17, the all-triples comparison at equation 24 and Theorem 4. The original authors’ question reverses the necessary conditions on strictly positive real valuations. The components are the arbitrary lattice and valuation, the literal distance, positivity, monotonicity, both supermodularity conditions and the universal triangle comparison. The final sentence of the fourth item asks about relaxing log-submodularity to these conditions for the same triangle property. The frozen goal answers that question in full, with no boundedness, distributivity, complement, or log-submodularity requirement.",
+  "source_digest": "310cd6e698cfd5372d60429208d439c8554dfbf0e40cb864ef7384f9e92b8a3a",
+  "target_id": "proposition"
+}
